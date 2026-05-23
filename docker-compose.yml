@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:15
+    container_name: lotto_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=lottodb
+      - POSTGRES_USER=lotto_user
+      - POSTGRES_PASSWORD=lotto_password
+    ports:
+      - "5432:5432"
+
+  web:
+    build: .
+    container_name: lotto_web
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/code
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      - DB_NAME=lottodb
+      - DB_USER=lotto_user
+      - DB_PASSWORD=lotto_password
+      - DB_HOST=db
+      - DB_PORT=5432
+
+volumes:
+  postgres_data:

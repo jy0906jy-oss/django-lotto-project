@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# Django
+db.sqlite3
+local_settings.py
+
+# Docker 데이터베이스 볼륨 제외 (보안 및 용량 방지)
+postgres_data/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
